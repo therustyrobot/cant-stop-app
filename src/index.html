@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Can't Stop dice</title>
+<meta name="claude:search" content="A dice roller to use beside the Can't Stop board game. Roll four large ivory 3D dice on a walnut table and see every way to split them into two pairs, with the column totals. Tap a pairing to slide the dice into those pairs.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Four-dice roller for the Can't Stop board game. Shows every pair of columns your roll can make.">
+<meta name="theme-color" content="#2a160d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Can't Stop dice">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f3e6c8'/%3E%3Cg fill='%23251209'%3E%3Ccircle cx='9' cy='9' r='3.2'/%3E%3Ccircle cx='23' cy='9' r='3.2'/%3E%3Ccircle cx='9' cy='23' r='3.2'/%3E%3Ccircle cx='23' cy='23' r='3.2'/%3E%3C/g%3E%3C/svg%3E">
+<style>/*CSS*/</style>
+</head>
+<body>
+<canvas id="table" aria-hidden="true"></canvas>
+<main>
+  <h1>Can't Stop dice</h1>
+  <div id="stage" aria-hidden="true"></div>
+  <section aria-label="Pairings">
+    <div id="pairings"></div>
+    <p id="note">Roll to see which columns you can move in.</p>
+  </section>
+  <button id="roll" type="button">Roll</button>
+  <p id="live" role="status"></p>
+</main>
+<script>/*JS*/</script>
+</body>
+</html>
