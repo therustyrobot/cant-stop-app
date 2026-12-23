@@ -2,7 +2,7 @@
 
 A four-dice roller to use beside the Can't Stop board game. Roll, see every way to split the dice into two pairs, and tap a row to slide the dice into those pairs.
 
-Play it: https://therustyrobot.github.io/cant-stop-app/
+Play it: https://cantstop.harlw.com/
 
 `index.html` is the whole app in one file, generated from `src/`. To change it, edit `src/`, then:
 
