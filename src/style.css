@@ -19,10 +19,27 @@ section{--row:clamp(54px,8.6dvh,76px);height:calc(var(--row)*3 + 16px);position:
 .row[aria-pressed=true]{background:var(--ivory);color:var(--ink);box-shadow:inset 0 -4px 0 var(--ivory-shade),0 4px 10px rgba(0,0,0,.5)}
 #note{pointer-events:none;position:absolute;inset:auto 0 0;height:var(--row);display:grid;place-items:center;text-align:center;text-wrap:balance;text-shadow:0 1px 3px #000}
 #note.lone{inset:0;height:auto;font-size:21px}
+#bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
 #roll{height:clamp(58px,9dvh,76px);border:0;border-radius:16px;background:var(--brass);color:var(--ink);font:600 31px/1 "Fraunces Soft",Georgia,serif;cursor:pointer;box-shadow:inset 0 2px 0 rgba(255,240,200,.65),inset 0 -5px 0 #a87524,0 6px 14px rgba(0,0,0,.55)}
 #roll:active{transform:translateY(2px);box-shadow:inset 0 2px 0 rgba(255,240,200,.4),inset 0 -2px 0 #a87524,0 2px 6px rgba(0,0,0,.6)}
 #roll[aria-disabled=true]{filter:saturate(.55) brightness(.72)}
+#help,#close{width:48px;height:48px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;cursor:pointer}
+#help{background:var(--groove);color:var(--ivory);box-shadow:inset 0 3px 7px rgba(0,0,0,.65),0 1px 0 rgba(255,214,160,.2)}
+#help svg,#close svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+#help circle{fill:currentColor;stroke:none}
+#rules{width:min(600px,100% - 24px);max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));margin:auto;padding:0;border:0;border-radius:18px;background:var(--ivory);color:var(--ink);box-shadow:0 18px 50px rgba(0,0,0,.7);overflow:hidden}
+#rules[open]{display:flex;flex-direction:column}
+#rules::backdrop{background:rgba(14,5,1,.72)}
+#rules header{display:flex;align-items:center;justify-content:space-between;padding:10px 10px 8px 22px;border-bottom:2px solid var(--ivory-shade)}
+#close{background:none;color:inherit}
+#rules-text{overflow-y:auto;overscroll-behavior:contain;padding:16px 22px 26px;line-height:1.45}
+#rules-text:focus-visible{outline:3px solid #a87524;outline-offset:-3px}
+#rules h2{font-size:27px;font-weight:600;line-height:1.1}
+#rules h3{font-size:21px;font-weight:600;line-height:1.2;margin:22px 0 5px}
+#rules ol,#rules ul{padding-left:1.3em}
+#rules li+li{margin-top:7px}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#close:focus-visible{outline-color:var(--ink);outline-offset:-3px}
 @keyframes in{from{opacity:0}}
 /* Used only when the browser has no WebGL */
 #stage.flat{display:grid;grid-template-columns:repeat(2,min(38vw,19dvh,200px));gap:18px;place-content:center}
@@ -32,6 +49,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   #stage{grid-row:1/-1;margin:0}
   #stage.flat{grid-template-columns:repeat(2,min(24vw,38dvh))}
   section{grid-area:2/2;--row:clamp(52px,17dvh,100px)}
-  #roll{grid-area:3/2;height:clamp(54px,17dvh,88px)}
+  #bar{grid-area:3/2}
+  #roll{height:clamp(54px,17dvh,88px)}
 }
 @media(prefers-reduced-motion:reduce){.row{animation:none}}

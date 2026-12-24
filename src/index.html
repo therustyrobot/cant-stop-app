@@ -2,30 +2,73 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Can't Stop dice</title>
-<meta name="claude:search" content="A dice roller to use beside the Can't Stop board game. Roll four large ivory 3D dice on a walnut table and see every way to split them into two pairs, with the column totals. Tap a pairing to slide the dice into those pairs.">
+<title>Arctic Addict</title>
+<meta name="claude:search" content="Arctic Addict, a dice roller to use beside a push-your-luck column-climbing board game. Roll four large ivory 3D dice on a walnut table and see every way to split them into two pairs, with the column totals. Tap a pairing to slide the dice into those pairs. A help button opens the game instructions.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Four-dice roller for the Can't Stop board game. Shows every pair of columns your roll can make.">
+<meta name="description" content="Four-dice roller for the Arctic Addict board game. Shows every pair of columns your roll can make.">
 <meta name="theme-color" content="#2a160d">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Can't Stop dice">
+<meta name="apple-mobile-web-app-title" content="Arctic Addict">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f3e6c8'/%3E%3Cg fill='%23251209'%3E%3Ccircle cx='9' cy='9' r='3.2'/%3E%3Ccircle cx='23' cy='9' r='3.2'/%3E%3Ccircle cx='9' cy='23' r='3.2'/%3E%3Ccircle cx='23' cy='23' r='3.2'/%3E%3C/g%3E%3C/svg%3E">
 <style>/*CSS*/</style>
 </head>
 <body>
 <canvas id="table" aria-hidden="true"></canvas>
 <main>
-  <h1>Can't Stop dice</h1>
+  <h1>Arctic Addict</h1>
   <div id="stage" aria-hidden="true"></div>
   <section aria-label="Pairings">
     <div id="pairings"></div>
     <p id="note">Roll to see which columns you can move in.</p>
   </section>
-  <button id="roll" type="button">Roll</button>
+  <div id="bar">
+    <button id="roll" type="button">Roll</button>
+    <button id="help" type="button" aria-label="How to play" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 8.6a3.9 3.9 0 1 1 5.9 3.4c-1.4.8-2.1 1.6-2.1 3.1"/><circle cx="12" cy="19.2" r="1.5"/></svg></button>
+  </div>
   <p id="live" role="status"></p>
 </main>
+<dialog id="rules" aria-labelledby="rules-title">
+  <header>
+    <h2 id="rules-title">How to play</h2>
+    <button id="close" type="button" aria-label="Close instructions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </header>
+  <div id="rules-text" tabindex="0">
+    <p>For 2 to 4 players. Be the first to reach the top of any three columns.</p>
+    <h3>Getting ready</h3>
+    <p>Everyone picks a color and takes the squares in that color. Each player rolls two dice, and the highest total goes first. Play then passes to the left.</p>
+    <h3>Your turn</h3>
+    <ol>
+      <li>Roll the four dice. The app lists each way to split them into two pairs.</li>
+      <li>Choose one row. Its two totals are the columns you move in. Tap the row to show everyone your choice.</li>
+      <li>Move on the board, using the three shared markers. If both totals are the same, move two spaces in that column.</li>
+      <li>Roll again, or stop and keep what you have gained.</li>
+    </ol>
+    <h3>Moving the markers</h3>
+    <ul>
+      <li>If a marker is already in the column, move it up one space.</li>
+      <li>If not, place a free marker one space above your colored square, or on the bottom space if you have no square there.</li>
+      <li>If you can place a marker for the row you chose, you must. With one marker left and two new columns, pick either one.</li>
+      <li>You may share a space with another player’s square.</li>
+      <li>Nobody can move in a column that has been won.</li>
+    </ul>
+    <h3>Stopping</h3>
+    <p>Swap each marker for one of your colored squares. Your progress is now safe, and you start from there next time. Pass the dice.</p>
+    <h3>Going bust</h3>
+    <p>If no row lets you place or move a marker, your turn ends. Take the markers off the board and lose everything you gained this turn. Your colored squares stay where they were.</p>
+    <h3>Winning</h3>
+    <p>You win a column when you stop with a marker on its top space. A marker at the top does not count until you stop. Other players then remove their squares from that column. Win three columns and you win the game.</p>
+    <h3>A tip</h3>
+    <p>Totals of 6, 7 and 8 come up most often. The short columns at the edges take fewer steps, but their numbers are much harder to roll.</p>
+    <h3>Variations</h3>
+    <ul>
+      <li>For a longer game with two or three players, play to four or five columns.</li>
+      <li>Leapfrog: if you would land on another player’s square, skip to the next free space.</li>
+      <li>No resting: if a marker is on another player’s square, you must keep rolling until it moves off or you go bust. Do not combine this with Leapfrog.</li>
+    </ul>
+  </div>
+</dialog>
 <script>/*JS*/</script>
 </body>
 </html>

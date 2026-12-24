@@ -52,6 +52,11 @@ $('pairings').addEventListener('click', e => {
 });
 $('note').className = 'lone';
 
+const rules = $('rules');
+$('help').addEventListener('click', () => { rules.showModal(); $('rules-text').scrollTop = 0; });
+$('close').addEventListener('click', () => rules.close());
+rules.addEventListener('click', e => { if (e.target === rules) rules.close(); });   // tap outside the sheet
+
 // Keep the phone awake between turns, where the browser allows it.
 const stayAwake = () => document.visibilityState === 'visible' && navigator.wakeLock?.request('screen').catch(() => {});
 document.addEventListener('visibilitychange', stayAwake);
