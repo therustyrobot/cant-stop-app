@@ -37,7 +37,9 @@ section{--row:clamp(54px,8.6dvh,76px);height:calc(var(--row)*3 + 16px);position:
 #rules h2{font-size:27px;font-weight:600;line-height:1.1}
 #rules h3{font-size:21px;font-weight:600;line-height:1.2;margin:22px 0 5px}
 #rules ol,#rules ul{padding-left:1.3em}
-#rules li+li{margin-top:7px}
+#rules li+li,#rules li ul{margin-top:7px}
+#rules li ul{padding-left:1em}
+#rules p+p{margin-top:9px}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #close:focus-visible{outline-color:var(--ink);outline-offset:-3px}
 @keyframes in{from{opacity:0}}

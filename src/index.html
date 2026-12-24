@@ -35,26 +35,35 @@
     <button id="close" type="button" aria-label="Close instructions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </header>
   <div id="rules-text" tabindex="0">
-    <p>Be the first to reach the top of three columns. For 2 to 4 players, each with mountains in their own color.</p>
-    <h3>Your turn</h3>
+    <p>For 2 to 4 players.</p>
+    <p>Each player takes the color pieces of their choosing.</p>
+    <p>The first to reach the top of three columns is the winner (two columns for 4-player or shorter games).</p>
+    <h3>On your turn</h3>
     <ol>
-      <li>Roll the four dice and split them into two pairs. The two totals are your columns.</li>
-      <li>Move a marker up one space in each column. If both totals match, move up two.</li>
-      <li>Roll again, or stop to keep your progress.</li>
+      <li>Roll all four dice.</li>
+      <li>Combine them into any two pairs. The totals of the pairs represent the columns you can progress on.</li>
+      <li>Place a mountain in these columns following these rules:
+        <ul>
+          <li>If a column is already completed, you cannot place or progress there.</li>
+          <li>You can only progress on, up to, three columns per turn.</li>
+          <li>You cannot cancel or change columns.</li>
+          <li>If you CAN progress on columns from your chosen dice results, you MUST.</li>
+          <li>If only one of your two columns is possible, move in that one.</li>
+          <li>If you don’t have a mountain on the column yet, start at the bottom.</li>
+          <li>If you do have a mountain on the column, leave it and progress a new mountain from that position.</li>
+          <li>Multiple players can occupy the same space, stack the pieces together.</li>
+        </ul>
+      </li>
+      <li>Choose to stop and lock in your progress or roll again and risk going bust.
+        <ul>
+          <li>Move your pick axe mountain markers to the spots you’ve progressed to during this turn to stop rolling and secure your position.</li>
+          <li>Stopping your turn with a mountain marker in the topmost spot means you have won that column. All other pieces should be removed from that column and nobody can progress on that column for the rest of the game.</li>
+          <li>Going bust causes you to lose all progress on all columns that occurred this turn and your mountain markers remain at their last secured positions.</li>
+        </ul>
+      </li>
     </ol>
-    <h3>Markers</h3>
-    <ul>
-      <li>You have three markers each turn, one per column.</li>
-      <li>A new marker starts just above your mountain, or at the bottom if you have none there.</li>
-      <li>If you can place a marker, you must. If only one of your two columns is possible, move in that one.</li>
-      <li>Sharing a space with other players is fine.</li>
-    </ul>
-    <h3>Stop</h3>
-    <p>Replace your markers with your mountains. Next time, you climb from there.</p>
     <h3>Bust</h3>
-    <p>If you can’t move or place any marker, your turn ends and you lose this turn’s progress. Your mountains stay put.</p>
-    <h3>Win a column</h3>
-    <p>Stop with a marker on the top space. That column is closed, and other players remove their mountains from it.</p>
+    <p>If you can’t move or place any marker, your turn ends and you lose this turn’s progress. Being unable to place or move happens when you only roll number combinations that are already completed columns and/or represent columns that would cause you to exceed the three column limit for the turn.</p>
     <h3>Variations</h3>
     <ul>
       <li>Longer game: play to four or five columns.</li>
