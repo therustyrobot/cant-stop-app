@@ -25,7 +25,7 @@ function show() {
   const pair = (a, b) => `<span class="pair">${dieOutline(values[a])}${dieOutline(values[b])}</span>`;
   $('pairings').innerHTML = options.map(({ sums, order: [a, b, c, d] }, i) =>
     `<button class="row" type="button" aria-pressed="false" data-i="${i}" aria-label="${sums.join(' and ')}">${
-      pair(a, b)}<span class="sums">${sums[0]}<i>&amp;</i>${sums[1]}</span>${pair(c, d)}</button>`).join('');
+      pair(a, b)}<b>${sums[0]}</b><i>&amp;</i><b>${sums[1]}</b>${pair(c, d)}</button>`).join('');
   $('note').className = '';
   $('note').textContent = ['', 'This roll makes only one pairing.', 'This roll makes only two different pairings.', ''][options.length];
   $('live').textContent = `Rolled ${values.join(', ')}. You can make ${options.map(o => o.sums.join(' and ')).join('; or ')}.`;

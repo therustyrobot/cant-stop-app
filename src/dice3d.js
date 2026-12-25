@@ -92,9 +92,10 @@ export function createTable(canvas, stage) {
     contact.rotation.x = -Math.PI / 2;
     contact.position.y = 0.004;
     scene.add(mesh, contact);
-    return { mesh, contact, x: 0, z: 0, yaw: 0, value: 1 };
+    return { mesh, contact, slot: 0, x: 0, z: 0, yaw: 0, value: 1 };
   });
 
+  let running = 0;   // id of the current animation; bumping it cancels that animation
   const matrix = new THREE.Matrix4();
   // Height at which a rotated rounded cube just touches the table.
   function restingHeight(q) {
@@ -113,28 +114,45 @@ export function createTable(canvas, stage) {
     die.contact.material.opacity = 1 / (1 + lift * 5);
   }
 
-  // Camera: looks down with a slight tilt, framed so 2x2 dice fill #stage.
-  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
+  // Dice sit in one line on a wide stage, or 2x2 on a squarer one. In both, slots 0 and 1 of
+  // the grouped layout are the left pair and slots 2 and 3 the right pair.
+  const LAYOUTS = {
+    line: { loose: [[-1.92, 0], [-0.64, 0], [0.64, 0], [1.92, 0]],
+      grouped: [[-1.9, 0], [-0.83, 0], [0.83, 0], [1.9, 0]], halfX: 2.48, halfZ: 0.62, lens: 13 },
+    square: { loose: [[-0.67, -0.65], [0.67, -0.65], [-0.67, 0.65], [0.67, 0.65]],
+      grouped: [[-0.79, -0.62], [-0.79, 0.62], [0.79, -0.62], [0.79, 0.62]], halfX: 1.3, halfZ: 1.27, lens: 30 },
+  };
+  let layout = LAYOUTS.square, arrangement = 'loose';
+  const settle = () => dice.forEach(d => {
+    [d.x, d.z] = layout[arrangement][d.slot];
+    place(d, d.x, d.z, 0, facing(d.value, d.yaw));
+  });
+
+  // Camera: looks down with a slight tilt, framed so the dice fill #stage.
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.5, 120);
   const direction = new THREE.Vector3(0, 1, 0.3).normalize();
   const corner = new THREE.Vector3();
   function resize() {
     const r = stage.getBoundingClientRect(), W = innerWidth, H = innerHeight;
     if (!r.width || !r.height) return;
+    const next = r.width / r.height > 1.5 ? LAYOUTS.line : LAYOUTS.square;
+    if (next !== layout) { layout = next; running++; settle(); }
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2.5));
     renderer.setSize(W, H, false);
+    camera.fov = layout.lens;   // a long lens keeps the end dice from tilting into the light's glare
     camera.aspect = r.width / r.height;
     camera.clearViewOffset();
     const fits = d => {
       camera.position.copy(direction).multiplyScalar(d).add(new THREE.Vector3(0, 0.35, 0.04));
       camera.lookAt(0, 0.35, 0.04);
       camera.updateMatrixWorld(); camera.updateProjectionMatrix();
-      for (const x of [-1.3, 1.3]) for (const z of [-1.27, 1.27]) for (const y of [0, 1]) {
+      for (const x of [-layout.halfX, layout.halfX]) for (const z of [-layout.halfZ, layout.halfZ]) for (const y of [0, 1]) {
         corner.set(x, y, z).project(camera);
         if (Math.abs(corner.x) > 0.97 || Math.abs(corner.y) > 0.98) return false;
       }
       return true;
     };
-    let lo = 3, hi = 40;
+    let lo = 3, hi = 90;
     for (let i = 0; i < 24; i++) { const mid = (lo + hi) / 2; fits(mid) ? hi = mid : lo = mid; }
     fits(hi);
     camera.setViewOffset(r.width, r.height, -r.left, -r.top, W, H);
@@ -142,7 +160,6 @@ export function createTable(canvas, stage) {
   }
   const draw = () => renderer.render(scene, camera);
 
-  let running = 0;
   function animate(ms, frame) {
     const id = ++running;
     return new Promise(done => {
@@ -157,23 +174,23 @@ export function createTable(canvas, stage) {
     });
   }
 
-  const SLOTS = [[-0.67, -0.65], [0.67, -0.65], [-0.67, 0.65], [0.67, 0.65]];
-
   function rest(values) {
     dice.forEach((d, i) => {
-      [d.x, d.z] = SLOTS[i]; d.yaw = rand(-0.16, 0.16); d.value = values[i];
-      place(d, d.x, d.z, 0, facing(d.value, d.yaw));
+      d.slot = i; d.yaw = rand(-0.16, 0.16); d.value = values[i];
     });
+    arrangement = 'loose';
+    settle();
     draw();
   }
 
   // Throw from below the screen edge. The faces are decided first; the tumble unwinds into them.
   function roll(values, ms) {
     const spin = new THREE.Quaternion(), q = new THREE.Quaternion();
+    arrangement = 'loose';
     const throws = dice.map((d, i) => {
-      const [x, z] = SLOTS[i];
-      Object.assign(d, { x, z, yaw: rand(-0.17, 0.17), value: values[i] });
-      return { d, target: facing(d.value, d.yaw), fromX: x * 1.5 + rand(-0.3, 0.3), fromZ: z + 7.5,
+      const [x, z] = layout.loose[i];
+      Object.assign(d, { slot: i, x, z, yaw: rand(-0.17, 0.17), value: values[i] });
+      return { d, target: facing(d.value, d.yaw), fromX: x * 1.3 + rand(-0.3, 0.3), fromZ: z + 7.5,
         axis: new THREE.Vector3(-1, rand(-0.35, 0.35), rand(-0.45, 0.45)).normalize(),
         turns: rand(2.1, 2.9) * Math.PI * 2, height: rand(1.5, 2.1),
         delay: (z > 0 ? 0.07 : 0) + rand(0, 0.05), span: rand(0.84, 0.88) };
@@ -192,15 +209,22 @@ export function createTable(canvas, stage) {
     });
   }
 
-  // Slide the dice into two columns: order = [left, left, right, right] dice indexes.
+  // Slide the dice into two pairs: order = [left, left, right, right] dice indexes.
   function group(order, ms) {
-    const moves = order.map((n, i) => ({ d: dice[n], x0: dice[n].x, z0: dice[n].z, yaw0: dice[n].yaw,
-      x1: i < 2 ? -0.79 : 0.79, z1: i % 2 ? 0.62 : -0.62, hop: 0.15 + i * 0.42 }));
+    arrangement = 'grouped';
+    const inLine = layout === LAYOUTS.line;
+    const moves = order.map((n, i) => {
+      const d = dice[n], [x1, z1] = layout.grouped[i];
+      d.slot = i;
+      // In a line, dice going left swing behind and dice going right swing in front, so none collide.
+      return { d, x0: d.x, z0: d.z, yaw0: d.yaw, x1, z1, hop: inLine ? 0.25 : 0.15 + i * 0.42,
+        swing: inLine && Math.abs(x1 - d.x) > 0.5 ? Math.sign(x1 - d.x) * 0.56 : 0 };
+    });
     return animate(ms, t => {
       const e = t * t * (3 - 2 * t);
       for (const m of moves) {
         const far = Math.min(1, Math.hypot(m.x1 - m.x0, m.z1 - m.z0) / 1.2);
-        m.d.x = m.x0 + (m.x1 - m.x0) * e; m.d.z = m.z0 + (m.z1 - m.z0) * e; m.d.yaw = m.yaw0 * (1 - e);
+        m.d.x = m.x0 + (m.x1 - m.x0) * e; m.d.z = m.z0 + (m.z1 - m.z0) * e + Math.sin(Math.PI * t) * m.swing; m.d.yaw = m.yaw0 * (1 - e);
         place(m.d, m.d.x, m.d.z, far > 0.4 ? Math.sin(Math.PI * t) * m.hop : 0, facing(m.d.value, m.d.yaw));
       }
     });
@@ -223,6 +247,10 @@ export function createFlatTable(stage, dieSvg) {
       const timer = setInterval(() => show(values.map(() => 1 + Math.floor(Math.random() * 6))), 90);
       setTimeout(() => { clearInterval(timer); show(values); done(true); }, ms);
     }),
-    group: async ([a, b, c, d], ms, values) => { stage.innerHTML = [a, c, b, d].map(i => dieSvg(values[i])).join(''); return true; },
+    group: async ([a, b, c, d], ms, values) => { 
+      const square = getComputedStyle(stage).gridTemplateColumns.split(' ').length === 2;
+      stage.innerHTML = (square ? [a, c, b, d] : [a, b, c, d]).map(i => dieSvg(values[i])).join('');
+      return true;
+    },
   };
 }
